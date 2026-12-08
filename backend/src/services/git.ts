@@ -41,6 +41,7 @@ export async function cloneOrPull(opts: {
   const dir = repoLocalPath(namespace, name);
 
   if (isCloned(namespace, name)) {
+    if (!useSSH && token) await refreshRemoteToken(dir, token);
     return exec(['pull'], dir);
   }
 

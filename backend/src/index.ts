@@ -40,6 +40,11 @@ function getSettings(): Settings {
 
 function applyTokenToEnv(s: Settings) {
   if (s.gitlabToken) process.env.GITLAB_TOKEN = s.gitlabToken;
+  // sealdctl defaults to seald.example.com / gitlab.example.com — point it at real hosts
+  if (s.brokerUrl) process.env.SEALD_BROKER = s.brokerUrl.replace(/\/+$/, '');
+  try {
+    if (s.gitlabUrl) process.env.SEALD_HOST = new URL(s.gitlabUrl).host;
+  } catch { /* invalid gitlabUrl — leave default */ }
 }
 
 function saveSettings(s: Settings) {
